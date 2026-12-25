@@ -24,6 +24,9 @@ h1 sits behind r1, h2 behind r3; h3-h5 connect to r2 in VLANs 10 and 20.
 - Failover estimate: 0.9-1.0 s (0.1 s ping interval)
 - Disabling h4's switch port failed the VLAN connectivity test; all 5 passed after restoring it
 
+## CI
+A Jenkins pipeline deploys the lab, runs the tests, archives the results and destroys the lab.
+
 ## Limitations
 Virtual lab only; timings do not represent physical hardware.
 
