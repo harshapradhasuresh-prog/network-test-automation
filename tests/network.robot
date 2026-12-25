@@ -3,7 +3,7 @@ Library        NetworkLib.py
 Suite Setup    Wait Until Keyword Succeeds    3 min    5 s    Protocols Should Be Up
 
 *** Variables ***
-${MAX_OUTAGE}    45
+${MAX_OUTAGE}    2
 
 *** Test Cases ***
 Protocols Are Up
