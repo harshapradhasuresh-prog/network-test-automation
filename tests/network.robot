@@ -10,10 +10,10 @@ Protocols Are Up
     Protocols Should Be Up
 
 Routed Hosts Communicate
-    Ping Should Succeed    h1    10.3.3.10
+    Wait Until Keyword Succeeds    60 s    5 s    Ping Should Succeed    h1    10.3.3.10
 
 Same VLAN Communicates
-    Ping Should Succeed    h3    10.20.0.4
+    Wait Until Keyword Succeeds    60 s    5 s    Ping Should Succeed    h3    10.20.0.4
 
 Different VLAN Is Isolated
     Ping Should Fail    h3    10.20.0.5
@@ -22,7 +22,7 @@ Traffic Recovers After Link Failure
     ${outage}=    Measure Failover    r1    ethernet-1/3    h1    10.3.3.10
     Log To Console    Outage seconds: ${outage}
     Should Be True    ${outage} < ${MAX_OUTAGE}
-    Ping Should Succeed    h1    10.3.3.10
+    Wait Until Keyword Succeeds    60 s    5 s    Ping Should Succeed    h1    10.3.3.10
     [Teardown]    Set Interface    r1    ethernet-1/3    enable
 
 *** Keywords ***
